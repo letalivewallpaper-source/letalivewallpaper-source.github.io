@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leta Live Wallpaper</title>
+<meta name="description" content="Leta Live Wallpaper: 56 free animated wallpapers. Auroras, seas, dunes, galaxies and neon cities to play full screen in your browser."><meta property="og:title" content="Leta Live Wallpaper"><meta property="og:description" content="56 free animated wallpapers to play full screen in your browser."><link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#071a1c;--soft:#0f2b2d;--ink:#eaf5f0;--dim:#a9c4bf;--hot:#ffb36b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(30px,4vw,38px)}
+button,input,.go{font:inherit;min-height:44px;border-radius:10px;border:1px solid #2b5154;background:var(--soft);color:var(--ink);padding:9px 16px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hot);border-color:var(--hot);color:#21140a;font-weight:700;display:inline-block;text-decoration:none}
+#top{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;background:#0b1626 url(desert.jpg) center/cover}
+#top video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#top div{position:relative;width:100%;padding:120px max(16px,calc(50vw - 604px)) 40px;background:linear-gradient(transparent,#071a1ce6 70%)}
+#top p{max-width:52ch;font-size:18px;margin:14px 0 22px}
+main{max-width:1240px;margin:auto;padding:56px 16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.bar input{flex:1 1 200px}[aria-pressed=true]{background:var(--ink);color:#071a1c;border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{padding:0;border:0;background:none;text-align:start}
+.card video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.card b{display:block;margin-top:9px;font-weight:500;font-size:17px}.card span{color:var(--dim);font-size:14px}
+footer{background:var(--soft);padding:36px max(16px,calc(50vw - 604px))}footer p{margin:8px 0 0;max-width:68ch;color:var(--dim)}
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--ink)}
+dialog video,dialog img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}dialog [hidden]{display:none}
+#stage{width:100%;height:100%;background:#000}#stage:fullscreen video{object-fit:cover}#stage.idle:fullscreen{cursor:none}#stage.idle:fullscreen #ctl:not(:focus-within){opacity:0}
+#ctl{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;background:#071a1cd9}
+#ctl p{margin:0;flex:1 1 200px}#ctl small{display:block;color:var(--dim);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top">
+<video id="hero" src="desert.mp4" poster="desert.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+<div><h1>Leta Live Wallpaper</h1><p>56 wallpapers made to move: auroras, seas, dunes, galaxies and neon cities. Play them full screen, for free.</p><a class="go" href="#gallery">See the wallpapers</a></div>
+</header>
+<main id="gallery">
+<h2>Pick a wallpaper</h2>
+<div class="bar" id="cats"><input id="search" type="search" placeholder="Search by name" aria-label="Search by name"></div>
+<p id="count" role="status"></p>
+<div id="grid"></div>
+</main>
+<footer><b>Leta Live Wallpaper</b><p>All 56 wallpapers play here in your browser. Nothing to install.</p></footer>
+<dialog id="player" aria-labelledby="name">
+<div id="stage"><video id="vid" muted loop playsinline></video><img id="pic" alt="">
+<div id="ctl"><p><b id="name"></b><small id="kind"></small></p><button id="prev">Previous</button><button id="next">Next</button><button id="pause">Pause</button><button id="full">Full screen</button><button id="close">Close</button></div></div>
+</dialog>
+<script>
+{
+const W=[["desert","Starry Desert","Nature"],["dunes","Golden Dunes","Nature"],["mars","Mars Desert","Space"],["ocean","Night Ocean","Nature"],["lucioles","Firefly Forest","Nature"],["crepuscule","Twilight Forest","Nature"],["automne","Autumn Forest","Nature"],["nuages","Above the Clouds","Nature"],["nuages-roses","Pink Clouds","Nature"],["nuages-nuit","Night Clouds","Nature"],["meduses","Jellyfish","Nature"],["soie-bleue","Blue Silk","Abstract"],["soie-doree","Golden Silk","Abstract"],["soie-rose","Pink Silk","Abstract"],["soie-emeraude","Emerald Silk","Abstract"],
+["aurore","Polar Aurora","Nature"],["neon","Neon Corridor","Gaming"],["neon-rouge","Red Corridor","Gaming"],["neon-vert","Green Corridor","Gaming"],["neon-or","Golden Corridor","Gaming"],["planete","Blue Planet","Space"],["aurore-cosmique","Cosmic Aurora","Nature"],["aurore-rose","Pink Aurora","Nature"],["aurore-feu","Fire Aurora","Nature"],["voie-lactee","Milky Way","Space"],["coucher","Tropical Sunset","Nature"],["aube","Pastel Dawn","Nature"],["tempete","Stormy Sea","Nature"],["vagues","Glowing Waves","Nature"],["galaxie","Blue Galaxy","Space"],["galaxie-violette","Purple Galaxy","Space"],["galaxie-turquoise","Turquoise Galaxy","Space"],["nebuleuse","Pink Nebula","Space"],["nebuleuse-bleue","Blue Nebula","Space"],["nebuleuse-emeraude","Emerald Nebula","Space"],["trou-noir","Black Hole","Space"],["trou-noir-bleu","Blue Black Hole","Space"],["planete-feu","Fire Planet","Space"],["planete-emeraude","Emerald Planet","Space"],["planete-pourpre","Crimson Planet","Space"],["retro","Retro Road","Gaming"],["retro-cyan","Cyan Horizon","Gaming"],["retro-orange","Orange Sun","Gaming"],["ville","Neon City","Gaming"],["ville-doree","Golden City","Gaming"],["ville-pluie","Rainy City","Gaming"],["hexa-bleu","Blue Hexagons","Abstract"],["hexa-orange","Orange Hexagons","Abstract"],["hexa-violet","Purple Hexagons","Abstract"],["hexa-vert","Green Hexagons","Abstract"],["lagon","Lagoon","Nature"],["lave","Lava","Abstract"],["lave-bleue","Blue Lava","Abstract"],["chrome","Liquid Chrome","Abstract"],["or-liquide","Liquid Gold","Abstract"],["flux","Purple Flow","Abstract"]].map(([id,name,cat])=>({id,name,cat}));
+const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let cat="All",shown=W,at=0;
+const heroOn=()=>{if(!calm)$("hero").play().catch(()=>{})};
+// Only the previews on screen play, so the page stays light.
+const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!calm&&!$("player").open){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}},{rootMargin:"100px"});
+const minis=on=>{for(const v of $("grid").querySelectorAll("video")){v.pause();if(on){seen.unobserve(v);seen.observe(v)}}};
+for(const c of ["All","Nature","Space","Gaming","Abstract"]){const b=document.createElement("button");b.textContent=c;b.onclick=()=>{cat=c;draw()};$("cats").append(b)}
+const draw=()=>{
+  const q=$("search").value.trim().toLowerCase();
+  shown=W.filter(w=>(cat=="All"||w.cat==cat)&&w.name.toLowerCase().includes(q));
+  for(const b of $("cats").querySelectorAll("button"))b.setAttribute("aria-pressed",b.textContent==cat);
+  $("count").textContent=shown.length?shown.length+(shown.length>1?" wallpapers":" wallpaper"):"No wallpaper with that name. Try another word.";
+  $("grid").innerHTML=shown.map((w,i)=>`<button class="card" data-i="${i}"><video poster="${w.id}.jpg" data-src="m-${w.id}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><b>${w.name}</b><span>${w.cat}</span></button>`).join("");
+  seen.disconnect();for(const v of $("grid").querySelectorAll("video")){v.muted=true;seen.observe(v)}
+};
+const show=i=>{
+  at=(i+shown.length)%shown.length;const w=shown[at],v=$("vid");
+  $("name").textContent=w.name;$("kind").textContent=w.cat;
+  v.hidden=$("pause").hidden=false;$("pic").hidden=true;
+  v.poster=`${w.id}.jpg`;v.src=`${w.id}.mp4`;v.play().catch(()=>{});
+};
+$("grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;$("hero").pause();$("player").showModal();minis(false);show(+c.dataset.i)};
+$("search").oninput=draw;
+$("prev").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);
+$("pause").onclick=()=>{const v=$("vid");v.paused?v.play().catch(()=>{}):v.pause()};
+$("vid").onerror=()=>{const w=shown[at];if(!w)return;$("vid").hidden=$("pause").hidden=true;$("pic").hidden=false;$("pic").src=`${w.id}.jpg`;$("pic").alt=w.name;$("kind").textContent="The video could not load, here is the picture"};
+$("vid").onplay=()=>$("pause").textContent="Pause";$("vid").onpause=()=>$("pause").textContent="Play";
+$("full").onclick=()=>{(document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen())?.catch?.(()=>{})};
+let nap;const wake=()=>{clearTimeout(nap);$("stage").classList.remove("idle");nap=setTimeout(()=>{if(document.activeElement!=document.body&&document.fullscreenElement)document.activeElement.blur();$("stage").classList.add("idle")},2500)};
+$("stage").onpointermove=wake;document.onfullscreenchange=()=>{wake();$("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen"};
+$("close").onclick=()=>$("player").close();
+$("player").onclose=()=>{$("vid").pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});heroOn();minis(true)};
+$("player").onkeydown=e=>{if(e.key=="ArrowRight")show(at+1);if(e.key=="ArrowLeft")show(at-1)};
+draw();heroOn();
+}
+</script>
+</body>
+</html>
